@@ -1,12 +1,12 @@
 # Claude Code Operations
 
-How I ship production software with Claude Code doing most of the typing. Not a framework, not a starter kit: this is the actual operating system behind six live products, curated for the parts that transfer.
+How I ship production software with Claude Code doing most of the typing. Not a framework, not a starter kit: this is the actual operating system behind eight live products, curated for the parts that transfer.
 
 The production repos are private (they are running businesses), but everything here is real: the hooks and gates are copied from the repos they protect, the CLAUDE.md example is the template my products fork, and the war stories link to what is live today.
 
 ## The live portfolio
 
-See [PORTFOLIO.md](PORTFOLIO.md) for the six deployed products, what the agent got right, what it got wrong, and what I did about it.
+See [PORTFOLIO.md](PORTFOLIO.md) for the eight deployed products, what the agent got right, what it got wrong, and what I did about it.
 
 ## The operating principles
 
@@ -28,7 +28,7 @@ See [PORTFOLIO.md](PORTFOLIO.md) for the six deployed products, what the agent g
 
 | Path | What it is |
 |---|---|
-| [PORTFOLIO.md](PORTFOLIO.md) | The six live products with honest notes |
+| [PORTFOLIO.md](PORTFOLIO.md) | The eight live products with honest notes |
 | [claude-md/](claude-md/) | The factory CLAUDE.md template and what makes it work |
 | [skills/](skills/) | Two reusable skills with output contracts |
 | [hooks/](hooks/) | The commit-gate hook (PreToolUse, verified red and green paths) |

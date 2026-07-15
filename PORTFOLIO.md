@@ -1,6 +1,6 @@
 # Live portfolio
 
-Six products in production, all built with Claude Code writing most of the code under my direction. Each entry lists what the agent got right, what it got wrong, and what I did about it, because both halves are the job.
+Eight products in production, all built with Claude Code writing most of the code under my direction. Each entry lists what the agent got right, what it got wrong, and what I did about it, because both halves are the job.
 
 ## softwareisnottheagency.com
 Paid reader portal for a published book: Stripe $47 checkout, purchase-gated content APIs (the book never ships in the public bundle; the paywall is server-side), email one-time-code login with no-enumeration responses, signed sessions, 18 audiobook chapters (610MB) served from Vercel Blob. Migrated off a dying no-code platform under a 5-day deadline. Full story: [war-stories/base44-exit.md](war-stories/base44-exit.md).
@@ -24,6 +24,16 @@ Insurance lead generation: landing page, lead API with SQLite persistence, agent
 
 ## 4alcsessions.com
 Client work (the one project with an external stakeholder): session-booking site with a 3D hero, request hub gated by a per-device PIN, urgency-ordered queue, Resend email flow, payment routing to the client's PayPal.
+
+## fundingaccessplatform.com
+Bilingual (English and Spanish) funding-referral site for roofing contractors, served through Cloudflare Workers & Pages, feeding a named referral partner. Behind it: a SQLite lead database with shell tooling for import, email-pattern guessing, reporting, and analytics sync, plus a five-skill cold-email suite (strategy, copywriting, A/B testing with a z-test reference implementation, campaign deploy).
+
+- **My call:** the trades get the worst of the banking system, and the Spanish-language page is not a translation gesture; roofing crews in this market are heavily Spanish-speaking and the page stands alone with its own copy.
+
+## theminesfamilystory.com
+A digital family heirloom: an interactive illustrated book with original recorded audio, built for my family. The book is locked behind two keys that only the family holds; my sons will pass them to their children. What the public sees is the lock. What the family sees is the inheritance.
+
+- **Why it belongs in a work portfolio:** range. Gated access design (two-key unlock), audio integration, and an interactive reading experience, on the same stack and gates as everything else here. Also the honest answer to "what do you build when nobody is paying you": something meant to outlive me.
 
 ## The distribution machine (not a website)
 A shorts pipeline that turns scripts into scheduled, native-captioned posts across four platforms: ElevenLabs voiceover with word timestamps, ffmpeg assembly (normalize, concatenate, burn subtitles), one post per day on a scheduled autonomous Claude task. Plus a cold-email engine that tiers scraped leads on a recency waterfall and writes first lines anchored to each lead's real listing data, with deterministic tiering (no model spend where a rule does the job).
