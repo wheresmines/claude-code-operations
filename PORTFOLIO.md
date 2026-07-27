@@ -1,6 +1,6 @@
 # Live portfolio
 
-Eight products in production, all built with Claude Code writing most of the code under my direction. Each entry lists what the agent got right, what it got wrong, and what I did about it, because both halves are the job.
+Nine products in production, all built with Claude Code writing most of the code under my direction. Each entry lists what the agent got right, what it got wrong, and what I did about it, because both halves are the job.
 
 ## softwareisnottheagency.com
 Paid reader portal for a published book: Stripe $47 checkout, purchase-gated content APIs (the book never ships in the public bundle; the paywall is server-side), email one-time-code login with no-enumeration responses, signed sessions, 18 audiobook chapters (610MB) served from Vercel Blob. Migrated off a dying no-code platform under a 5-day deadline. Full story: [war-stories/base44-exit.md](war-stories/base44-exit.md).
@@ -24,6 +24,13 @@ Insurance lead generation: landing page, lead API with SQLite persistence, agent
 
 ## 4alcsessions.com
 Client work (the one project with an external stakeholder): session-booking site with a 3D hero, request hub gated by a per-device PIN, urgency-ordered queue, Resend email flow, payment routing to the client's PayPal.
+
+## ourfamilyheirloom.com
+A storefront that sells a personalized 52-chapter family book. Stripe checkout and webhook, Postgres order records, private blob storage, transactional email, and gift links that self destruct after one claim. Real orders and gift claims have run the whole path in production. The demo book at ourfamilyheirloom.com/demo/index.html opens with the keys sofia and mateo.
+
+- **The part worth stealing:** 216 narrations live in private storage under content addressed paths, and the delivered book carries only a 32 hex key. The route authenticates against the order row, confirms the key belongs to that order's edition and voice set, then mints a signed URL scoped to that one object with a two hour expiry, so bytes go browser to CDN and never through a function. Every refusal returns an identical 404, so the endpoint cannot be used to enumerate order ids.
+- **Agent got wrong:** a WebKit exportKey failure was swallowed by an error path, so every iPhone reader was silently never persisted. Fixed with deriveBits, and already delivered books were migrated in place without decrypting their payloads.
+- **Worse, and mine to own:** a random PBKDF2 salt per build logged every reader out on every rebuild. The salt is now pinned per family while the IV stays random per build, verified by decrypting a later build with bits stored from an earlier one.
 
 ## fundingaccessplatform.com
 Bilingual (English and Spanish) funding-referral site for roofing contractors, served through Cloudflare Workers & Pages, feeding a named referral partner. Behind it: a SQLite lead database with shell tooling for import, email-pattern guessing, reporting, and analytics sync, plus a five-skill cold-email suite (strategy, copywriting, A/B testing with a z-test reference implementation, campaign deploy).
