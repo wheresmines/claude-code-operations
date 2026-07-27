@@ -32,7 +32,7 @@ See [PORTFOLIO.md](PORTFOLIO.md) for the nine deployed products, what the agent 
 | [claude-md/](claude-md/) | The factory CLAUDE.md template and what makes it work |
 | [skills/](skills/) | Two reusable skills with output contracts |
 | [hooks/](hooks/) | The commit-gate hook (PreToolUse, verified red and green paths) |
-| [gates/](gates/) | The dash lint that fails any build containing banned characters |
+| [gates/](gates/) | The dash lint that fails any build containing banned characters, and the count lint that keeps my own portfolio claims from drifting |
 | [war-stories/](war-stories/) | Four short, true stories from production |
 
-This repo passes its own gates: `node gates/dash-lint.mjs` runs clean on every file here.
+This repo passes its own gates: `node gates/dash-lint.mjs` and `node gates/count-lint.mjs` both run clean on every file here. The count lint derives the expected number from the portfolio itself, because I have shipped a stale product count twice and would rather have a machine than a habit.
