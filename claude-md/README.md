@@ -1,6 +1,6 @@
 # Anatomy of a CLAUDE.md that works
 
-[factory-template.md](factory-template.md) is the (lightly sanitized) CLAUDE.md that every product in my current portfolio forks. The structure below is what I have converged on across eight shipped products. The test of a good CLAUDE.md: could a fresh session with zero conversation history pick the project up cold and not repeat a single mistake I have already paid for?
+[factory-template.md](factory-template.md) is the (lightly sanitized) CLAUDE.md that every product in my current portfolio forks. The structure below is what I have converged on across nine shipped products. The test of a good CLAUDE.md: could a fresh session with zero conversation history pick the project up cold and not repeat a single mistake I have already paid for?
 
 ## The sections that earn their tokens
 
