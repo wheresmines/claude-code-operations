@@ -30,6 +30,7 @@ A storefront that sells a personalized 52-chapter family book. Stripe checkout a
 
 - **The part worth stealing:** 216 narrations live in private storage under content addressed paths, and the delivered book carries only a 32 hex key. The route authenticates against the order row, confirms the key belongs to that order's edition and voice set, then mints a signed URL scoped to that one object with a two hour expiry, so bytes go browser to CDN and never through a function. Every refusal returns an identical 404, so the endpoint cannot be used to enumerate order ids.
 - **Agent got wrong:** a WebKit exportKey failure was swallowed by an error path, so every iPhone reader was silently never persisted. Fixed with deriveBits, and already delivered books were migrated in place without decrypting their payloads.
+- **My call:** there is a hardship path. A family who cannot pay can ask, at /hardship, and the flow is built into the product rather than handled by email on the side. Two requests have come through it. A checkout is not a complete flow until the people who cannot complete it have somewhere to go.
 - **Worse, and mine to own:** a random PBKDF2 salt per build logged every reader out on every rebuild. The salt is now pinned per family while the IV stays random per build, verified by decrypting a later build with bits stored from an earlier one.
 
 ## fundingaccessplatform.com
